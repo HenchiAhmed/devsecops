@@ -42,7 +42,7 @@ pipeline {
         containerName = "devsecops-container"
         serviceName = "devsecops-svc"
         imageName = "henchiahmed/numeric-app:${GIT_COMMIT}"
-        applicationURL = "http://192.168.10.111"
+        applicationURL = "http://192.168.10.135"
         applicationURI = "/increment/99"
     }
 
@@ -91,7 +91,7 @@ pipeline {
                     sh '''
                         mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                             -Dsonar.projectKey=devsecops \
-                            -Dsonar.host.url=http://192.168.10.111:9000/
+                            -Dsonar.host.url=http://192.168.10.135:9000/
                     '''
                 }
 
