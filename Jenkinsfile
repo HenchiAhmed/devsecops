@@ -34,6 +34,7 @@ List<Map> getFailedStages(RunWrapper build) {
     }
 }
 
+
 pipeline {
     agent any
 
