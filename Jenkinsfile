@@ -37,14 +37,13 @@ List<Map> getFailedStages(RunWrapper build) {
 pipeline {
     agent any
 
-    environment {
-        deploymentName = "devsecops"
-        containerName = "devsecops-container"
-        serviceName = "devsecops-svc"
-        imageName = "henchiahmed/numeric-app:${GIT_COMMIT}"
-        applicationURL = "http://192.168.10.135"
-        applicationURI = "/increment/99"
-    }
+        environment {
+            deploymentName = "devsecops"
+            containerName = "devsecops-container"
+            serviceName = "devsecops-svc"
+            applicationURL = "http://192.168.10.135"
+            applicationURI = "/increment/99"
+        }
 
     stages {
 
