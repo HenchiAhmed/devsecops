@@ -158,18 +158,35 @@ pipeline {
             }
         }
 
+
         stage('Docker Build and Push') {
             steps {
+                script {
+                    env.GIT_COMMIT = sh(
+                        script: 'git rev-parse HEAD',
+                        returnStdout: true
+                    ).trim()
+
+                    env.imageName = "henchiahmed/numeric-app:${env.GIT_COMMIT}"
+
+                    echo "Git Commit: ${env.GIT_COMMIT}"
+                    echo "Docker Image: ${env.imageName}"
+                }
+
                 withDockerRegistry([
                     credentialsId: "docker-hub",
                     url: ""
                 ]) {
-                    sh 'printenv'
-                    sh 'docker build -t henchiahmed/numeric-app:""$GIT_COMMIT"" .'
-                    sh 'docker push henchiahmed/numeric-app:""$GIT_COMMIT""'
+                    sh '''
+                        set -e
+
+                        docker build -t "$imageName" .
+                        docker push "$imageName"
+                    '''
                 }
             }
         }
+
 
         stage('Vulnerability Scan - Kubernetes') {
             steps {
