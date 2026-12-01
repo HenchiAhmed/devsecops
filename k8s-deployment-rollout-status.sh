@@ -1,6 +1,5 @@
 #!/bin/bash
 
-#k8s-deployment-rollout-status.sh
 
 sleep 60s
 
